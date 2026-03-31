@@ -1,0 +1,82 @@
+tables:
+  raw_messages:
+    columns:
+      id: "INTEGER PRIMARY KEY DEFAULT nextval('raw_messages_seq')"
+      twilio_message_sid: "VARCHAR NOT NULL"
+      from_number: "VARCHAR NOT NULL"
+      to_number: "VARCHAR NOT NULL"
+      body: "VARCHAR"
+      num_media: "INTEGER DEFAULT 0"
+      received_at: "TIMESTAMP DEFAULT current_timestamp"
+      processed: "BOOLEAN DEFAULT false"
+
+  conversations:
+    columns:
+      id: "INTEGER PRIMARY KEY DEFAULT nextval('conversations_seq')"
+      trip_name: "VARCHAR NOT NULL"
+      phase: "VARCHAR DEFAULT 'idle'"
+      created_at: "TIMESTAMP DEFAULT current_timestamp"
+      updated_at: "TIMESTAMP DEFAULT current_timestamp"
+
+  participants:
+    columns:
+      id: "INTEGER PRIMARY KEY DEFAULT nextval('participants_seq')"
+      conversation_id: "INTEGER NOT NULL"
+      whatsapp_number: "VARCHAR NOT NULL"
+      display_name: "VARCHAR"
+      learned_preferences_json: "VARCHAR DEFAULT '{}'"
+      joined_at: "TIMESTAMP DEFAULT current_timestamp"
+
+  survey_responses:
+    columns:
+      id: "INTEGER PRIMARY KEY DEFAULT nextval('survey_responses_seq')"
+      conversation_id: "INTEGER NOT NULL"
+      participant_id: "INTEGER NOT NULL"
+      budget_min: "DOUBLE"
+      budget_max: "DOUBLE"
+      location_pref: "VARCHAR"
+      activity_level: "VARCHAR"
+      available_dates: "VARCHAR"
+      dietary_needs: "VARCHAR"
+      raw_json: "VARCHAR"
+      submitted_at: "TIMESTAMP DEFAULT current_timestamp"
+
+  trip_options:
+    columns:
+      id: "INTEGER PRIMARY KEY DEFAULT nextval('trip_options_seq')"
+      conversation_id: "INTEGER NOT NULL"
+      option_number: "INTEGER NOT NULL"
+      title: "VARCHAR NOT NULL"
+      description: "VARCHAR"
+      airbnb_url: "VARCHAR"
+      price_per_night: "DOUBLE"
+      total_price: "DOUBLE"
+      currency: "VARCHAR DEFAULT 'EUR'"
+      created_at: "TIMESTAMP DEFAULT current_timestamp"
+
+  votes:
+    columns:
+      id: "INTEGER PRIMARY KEY DEFAULT nextval('votes_seq')"
+      conversation_id: "INTEGER NOT NULL"
+      participant_id: "INTEGER NOT NULL"
+      option_id: "INTEGER NOT NULL"
+      voted_at: "TIMESTAMP DEFAULT current_timestamp"
+
+  budget:
+    columns:
+      id: "INTEGER PRIMARY KEY DEFAULT nextval('budget_seq')"
+      conversation_id: "INTEGER NOT NULL"
+      total_budget: "DOUBLE NOT NULL"
+      currency: "VARCHAR DEFAULT 'EUR'"
+      updated_at: "TIMESTAMP DEFAULT current_timestamp"
+
+  transactions:
+    columns:
+      id: "INTEGER PRIMARY KEY DEFAULT nextval('transactions_seq')"
+      conversation_id: "INTEGER NOT NULL"
+      participant_id: "INTEGER NOT NULL"
+      amount: "DOUBLE NOT NULL"
+      currency: "VARCHAR DEFAULT 'EUR'"
+      description: "VARCHAR"
+      category: "VARCHAR"
+      paid_at: "TIMESTAMP DEFAULT current_timestamp"
