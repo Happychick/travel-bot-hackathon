@@ -11,3 +11,13 @@ data/*.db.wal
 .pytest_cache/
 .mypy_cache/
 *.log
+
+# Claude Code / local dev state
+.claude/
+
+# Internal planning docs (GSD workflow) — kept local, not for public review
+.planning/
+
+# Internal working notes
+HANDOFF.md
+PLAN.md

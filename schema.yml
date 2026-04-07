@@ -15,6 +15,7 @@ tables:
       id: "INTEGER PRIMARY KEY DEFAULT nextval('conversations_seq')"
       trip_name: "VARCHAR NOT NULL"
       phase: "VARCHAR DEFAULT 'idle'"
+      summary: "VARCHAR DEFAULT ''"
       created_at: "TIMESTAMP DEFAULT current_timestamp"
       updated_at: "TIMESTAMP DEFAULT current_timestamp"
 
@@ -69,6 +70,16 @@ tables:
       total_budget: "DOUBLE NOT NULL"
       currency: "VARCHAR DEFAULT 'EUR'"
       updated_at: "TIMESTAMP DEFAULT current_timestamp"
+
+  chat_messages:
+    columns:
+      id: "INTEGER PRIMARY KEY DEFAULT nextval('chat_messages_seq')"
+      conversation_id: "INTEGER NOT NULL"
+      sender_name: "VARCHAR NOT NULL"
+      role: "VARCHAR NOT NULL"
+      body: "VARCHAR NOT NULL"
+      platform: "VARCHAR DEFAULT 'telegram'"
+      created_at: "TIMESTAMP DEFAULT current_timestamp"
 
   transactions:
     columns:

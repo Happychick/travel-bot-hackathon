@@ -2,8 +2,19 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime
+
+
+@dataclass
+class ChatMessage:
+    conversation_id: int
+    sender_name: str
+    role: str  # 'user' or 'assistant'
+    body: str
+    platform: str = "telegram"
+    created_at: datetime | None = None
+    id: int | None = None
 
 
 @dataclass
@@ -22,6 +33,7 @@ class RawMessage:
 class Conversation:
     trip_name: str
     phase: str = "idle"
+    summary: str = ""
     created_at: datetime | None = None
     updated_at: datetime | None = None
     id: int | None = None

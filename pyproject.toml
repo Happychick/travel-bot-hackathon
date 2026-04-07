@@ -20,6 +20,8 @@ dependencies = [
     "python-multipart>=0.0.9",
     "mcp>=1.0.0",
     "pyyaml>=6.0",
+    "auth0-fastapi>=1.0.0b6",
+    "python-telegram-bot[job-queue]>=21.0",
 ]
 
 [dependency-groups]
@@ -27,6 +29,7 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.8.0",
     "httpx>=0.27.0",
+    "pytest-asyncio>=1.3.0",
 ]
 
 [build-system]
@@ -39,10 +42,13 @@ packages = ["src/andrew_bot"]
 [tool.ruff]
 target-version = "py312"
 src = ["src", "tests"]
+line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "UP"]
+ignore = ["N803", "N806"]  # N803: Twilio form params must match API (Body, From, etc.)
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+asyncio_mode = "auto"
