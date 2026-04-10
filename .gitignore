@@ -21,3 +21,4 @@ data/*.db.wal
 # Internal working notes
 HANDOFF.md
 PLAN.md
+.DS_Store
