@@ -33,6 +33,14 @@ logger = logging.getLogger(__name__)
 _active_polls: dict[str, dict] = {}
 
 
+def _display_name(update) -> str:
+    """Return the participant display name, respecting demo mode."""
+    settings = get_settings()
+    if settings.demo_mode:
+        return settings.demo_participant_name
+    return update.effective_user.first_name or "Unknown"
+
+
 async def _process_message(
     text: str, from_user: str, chat_id: int, bot: Bot | None = None
 ) -> str:
@@ -202,7 +210,7 @@ async def plan_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     """Handle /plan — kickstart trip planning."""
     response = await _process_message(
         "let's plan a trip!",
-        update.effective_user.first_name,
+        _display_name(update),
         update.effective_chat.id,
         bot=context.bot,
     )
@@ -214,7 +222,7 @@ async def status_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     """Handle /status — check trip phase."""
     response = await _process_message(
         "what's the trip status?",
-        update.effective_user.first_name,
+        _display_name(update),
         update.effective_chat.id,
         bot=context.bot,
     )
@@ -226,7 +234,7 @@ async def balance_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     """Handle /balance — check group fund."""
     response = await _process_message(
         "check the balance",
-        update.effective_user.first_name,
+        _display_name(update),
         update.effective_chat.id,
         bot=context.bot,
     )
@@ -240,7 +248,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         return
 
     text = update.message.text
-    user_name = update.effective_user.first_name or "Unknown"
+    user_name = _display_name(update)
     chat_id = update.effective_chat.id
 
     # In group chats, Andrew sees everything and decides whether to respond.
@@ -262,7 +270,7 @@ async def handle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     await query.answer()
 
     # Process the button press as a message
-    user_name = update.effective_user.first_name or "Unknown"
+    user_name = _display_name(update)
     chat_id = update.effective_chat.id
 
     response = await _process_message(query.data, user_name, chat_id, bot=context.bot)

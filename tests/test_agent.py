@@ -162,9 +162,11 @@ async def test_executor_check_balance():
     executor = ToolExecutor(conn=conn)
 
     with (
+        patch("andrew_bot.tools.banking.get_settings") as mock_banking_settings,
         patch("andrew_bot.tools.banking.get_wise_token", return_value="test-token"),
         patch("andrew_bot.tools.banking.httpx") as mock_httpx,
     ):
+        mock_banking_settings.return_value = MagicMock(demo_mode=False)
         # Mock the profile endpoint
         mock_profile_resp = MagicMock()
         mock_profile_resp.json.return_value = [{"id": 123, "type": "BUSINESS"}]

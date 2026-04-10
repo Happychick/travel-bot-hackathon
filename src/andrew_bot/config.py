@@ -51,6 +51,11 @@ class Settings(BaseSettings):
     # Database
     db_path: str = "data/andrew_bot.db"
 
+    # Demo mode — hides real identity and financial data
+    demo_mode: bool = False
+    demo_participant_name: str = "Alex"  # replaces real Telegram first name
+    demo_balance: str = "EUR 1,847.50"  # shown instead of real Wise balance
+
 
 def get_settings() -> Settings:
     """Return a cached Settings instance."""

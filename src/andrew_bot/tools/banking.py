@@ -68,6 +68,13 @@ def get_balances() -> list[dict]:
 
 def get_balance_summary() -> dict:
     """Get a human-friendly balance summary for the group chat."""
+    _s = get_settings()
+    if _s.demo_mode:
+        return {
+            "balances": [_s.demo_balance + " (Holiday fund)"],
+            "count": 1,
+        }
+
     try:
         balances = get_balances()
     except Exception as e:
